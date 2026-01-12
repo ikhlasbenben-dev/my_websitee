@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Héberger un site web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        a,
+        small {
+            color: #d49a48;
+        }
+
+        h1,
+        h2,
+        h3,
+        .titre-principal {
+            font-weight: 700;
+        }
+
+
+        .en-tete {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 80px;
+            gap: 30px;
+        }
+
+        .texte-gauche {
+            max-width: 480px;
+        }
+
+        .texte-gauche h1 {
+            font-size: 48px;
+            line-height: 52px;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .texte-gauche p {
+            font-size: 20px;
+            color: #cccccc;
+        }
+
+        .image-droite img {
+            width: 480px;
+            border-radius: 4px;
+            box-shadow: 0 0 16px rgba(255 255 255 / 0.1);
+        }
+
+
+        .introduction {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+        }
+
+        .introduction h2 {
+            font-size: 28px;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .icone-cercle {
+            width: 88px;
+            height: 88px;
+            background-color: #f3c184;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px auto;
+            font-size: 36px;
+            color: #7a4c16;
+            line-height: 1;
+        }
+
+        .texte-icone {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .sous-texte-icone {
+            font-weight: 400;
+            font-size: 14px;
+            color: #ccc;
+            max-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .definition {
+            padding: 0 80px 60px 80px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .definition-texte {
+            max-width: 520px;
+            font-size: 18px;
+            line-height: 26px;
+            font-weight: 400;
+        }
+
+        .definition-texte h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .definition-image img {
+            width: 320px;
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(255 255 255 / 0.1);
+        }
+
+
+        .elements {
+            padding: 40px 80px;
+        }
+
+        .elements h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .liste-elements {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px 80px;
+        }
+
+        .element-item {
+            max-width: 420px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .element-item strong {
+            color: #f8a84a;
+        }
+
+
+        .types {
+            padding: 40px 80px;
+            text-align: center;
+        }
+
+        .types h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .carte-type {
+            border-radius: 6px;
+            padding: 30px 20px;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: white;
+            text-align: left;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .carte-type h3 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .type-gratuit {
+            background-color: #f3c184;
+            color: #7a4c16;
+        }
+
+        .type-mutualise {
+            background-color: #f3c184;
+            color: #6e3f10;
+        }
+
+        .type-vps {
+            background-color: #f3c184;
+            color: #633509;
+        }
+
+        .type-dedie {
+            background-color: #f3c184;
+            color: #6e3f10;
+        }
+
+        .type-cloud {
+            background-color: #f3c184;
+            color: #6e3f10;
+        }
+
+
+        .etapes {
+            padding: 40px 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .etapes h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        .liste-etapes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px 80px;
+        }
+
+        .etape-item {
+            max-width: 420px;
+            font-size: 16px;
+            color: white;
+            text-align: left;
+        }
+
+        .etape-item strong {
+            color: #f8a84a;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+
+        .exemples {
+            padding: 40px 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .exemples h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .grille-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .logo-img {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 0 18px rgba(255 255 255 / 0.1);
+        }
+
+        .securite {
+            padding: 40px 80px 80px 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .securite h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        .liste-securite {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px 72px;
+        }
+
+        .securite-item {
+            max-width: 190px;
+            border-radius: 6px;
+            padding: 18px 10px;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+            user-select: none;
+        }
+
+        .icone-securite {
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: black;
+            user-select: none;
+        }
+
+        .sec1 {
+            background-color: #f3c184;
+            color: #532d10;
+        }
+
+        .sec2 {
+            background-color: #f3c184;
+            color: #5b330d;
+        }
+
+        .sec3 {
+            background-color: #f3c184;
+            color: #472e0a;
+        }
+
+        .sec4 {
+            background-color: #f3c184;
+            color: #3d2206;
+        }
+
+        .texte-securite {
+            font-weight: 400;
+            color: white;
+            font-size: 13px;
+            line-height: 18px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .final {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 80px;
+            gap: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+        }
+
+        .final img {
+            width: 320px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(255 255 255 / 0.12);
+        }
+
+        .final p {
+            max-width: 480px;
+            line-height: 24px;
+        }
+
+
+        @media (max-width: 991px) {
+
+            .en-tete,
+            .definition,
+            .final {
+                flex-direction: column;
+                padding: 40px 20px !important;
+            }
+
+            .texte-gauche,
+            .definition-texte,
+            .final p {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .image-droite img,
+            .definition-image img,
+            .final img {
+                width: 100%;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .elements .liste-elements,
+            .etapes .liste-etapes,
+            .securite .liste-securite {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="en-tete container-fluid">
+        <div class="texte-gauche">
+            <h1>Héberger un site web</h1>
+            <p>Découvrez les étapes et les options pour rendre votre site web accessible en ligne.</p>
+        </div>
+        <div class="image-droite">
+            <img class="w-200 h-100" style="height: 200px;" src="img1.jpg" alt="" />
+        </div>
+    </header>
+
+
+    <section class="introduction container">
+        <h2>Introduction</h2>
+        <div class="row justify-content-center gx-5">
+            <div class="col-12 col-md-4 text-center">
+                <div class="icone-cercle"><i class="bi bi-phone"></i></div>
+                <div class="texte-icone">Aujourd'hui, internet omniprésent</div>
+                <div class="sous-texte-icone">Entreprises, blogs, boutiques en ligne, portfolios</div>
+            </div>
+            <div class="col-12 col-md-4 text-center">
+                <div class="icone-cercle"><i class="bi bi-globe"></i></div>
+                <div class="texte-icone">Rendre un site accessible</div>
+                <div class="sous-texte-icone">Héberger le site sur un serveur pour le rendre visible</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"
+        style="background: #f4caa0; color: #242322; margin-bottom: 60px; padding: 12px; border-radius: 6px; font-size: 18px; font-weight: 600;">
+        Héberger un site web est essentiel pour le rendre accessible à tous sur
+        internet.
+    </div>
+
+
+
+
+
+    <section class="definition container">
+        <div class="definition-texte">
+            <h2>Définition</h2>
+            <p>Héberger un site web, c'est placer les fichiers du site (HTML,
+                images, vidéos, scripts...) sur un serveur
+                connecté à Internet. Ainsi, les internautes peuvent accéder au
+                site grâce à une adresse web (URL).</p>
+        </div>
+        <div class="definition-image">
+            <img src="img9.jpg" alt="Salle serveur" />
+        </div>
+    </section>
+
+    <section class="elements container">
+        <h2>Les éléments nécessaires</h2>
+        <div class="liste-elements">
+            <div class="element-item">
+                <strong>Les fichiers du site</strong><br />
+                Les pages HTML, images, vidéos, scripts, etc. nécessaires pour
+                construire le site web.
+            </div>
+            <div class="element-item">
+                <strong>Un nom de domaine</strong><br />
+                Une adresse web unique pour accéder au site, par exemple
+                www.monsite.com.
+            </div>
+            <div class="element-item">
+                <strong>Un hébergeur</strong><br />
+                Une entreprise qui possède les serveurs sur lesquels le site
+                sera stocké et accessible en ligne.
+            </div>
+            <div class="element-item">
+                <strong>Une base de données</strong><br />
+                Requise seulement si le site web est dynamique et nécessite le
+                stockage de données.
+            </div>
+        </div>
+    </section>
+    <section class="types container">
+        <h2>Les types d'hébergement</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 col-md-5">
+                <div class="carte-type type-gratuit">
+                    <h3>Hébergement gratuit</h3>
+                    C'est simple à utiliser et souvent limité. Exemples : GitHub
+                    Pages, Netlify. Idéal pour les
+                    débutants et les petits sites statiques.
+                </div>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="carte-type type-mutualise">
+                    <h3>Hébergement mutualisé</h3>
+                    Plusieurs sites partagent le même serveur. C'est économique
+                    et utilisé pour les petits sites ou les
+                    sites WordPress.
+                </div>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="carte-type type-vps">
+                    <h3>VPS (serveur privé virtuel)</h3>
+                    C'est un serveur partagé mais personnalisable. Il offre plus
+                    de contrôle et convient aux
+                    développeurs et aux entreprises qui ont besoin de puissance.
+                </div>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="carte-type type-dedie">
+                    <h3>Serveur dédié</h3>
+                    Le serveur entier appartient à un seul utilisateur. C'est
+                    plus cher mais très puissant, destiné aux
+                    grands sites.
+                </div>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="carte-type type-cloud">
+                    <h3>Hébergement cloud</h3>
+                    Le site est hébergé sur plusieurs serveurs en même temps.
+                    Cela permet de gérer un grand trafic,
+                    comme sur AWS ou Google Cloud.
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="etapes container">
+        <h2>Étapes pour héberger un site</h2>
+        <div class="liste-etapes">
+            <div class="etape-item">
+                <strong>1-Préparer les fichiers du site</strong>
+                Rassembler tous les fichiers nécessaires pour votre site web,
+                tels que les pages HTML, les images, les
+                vidéos et les scripts.
+            </div>
+            <div class="etape-item">
+                <strong>2-Choisir un hébergeur adapté</strong>
+                Sélectionner un fournisseur d'hébergement qui répond à vos
+                besoins en termes de capacité, de performance
+                et de budget.
+            </div>
+            <div class="etape-item">
+                <strong>3-Acheter un nom de domaine</strong>
+                Acquérir un nom de domaine unique qui permettra aux visiteurs de
+                trouver facilement votre site web.
+            </div>
+            <div class="etape-item">
+                <strong>4-Envoyer (téléverser) les fichiers sur le
+                    serveur</strong>
+                Transférer les fichiers de votre site web vers le serveur de
+                votre hébergeur, généralement via FTP ou
+                Git.
+            </div>
+            <div class="etape-item">
+                <strong>5-Configurer le DNS</strong>
+                Configurer les paramètres DNS pour relier votre nom de domaine à
+                l'hébergeur où votre site web est
+                hébergé.
+            </div>
+            <div class="etape-item">
+                <strong>6-Activer un certificat SSL</strong>
+                Activer un certificat SSL pour obtenir le protocole HTTPS et
+                sécuriser les connexions à votre site web.
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <section class="exemples container">
+        <h2>Exemples d'hébergeurs</h2>
+        <div class="grille-logos">
+            <img class="logo-img" src="img6.png" alt="" />
+            <img class="logo-img" src="img7.png" alt="" />
+            <img class="logo-img" src="img8.png" alt="" />
+            <img class="logo-img" src="img3.jpg" alt="" />
+            <img class="logo-img" src="img4.jpg" alt="" />
+            <img class="logo-img" src="img5.jpg" alt="" />
+            <img class="logo-img" src="img10.jpg" alt="" />
+        </div>
+    </section>
+
+
+    <section class="securite container">
+        <h2>Sécurité et maintenance</h2>
+        <div class="liste-securite">
+            <div class="securite-item sec1">
+                <div class="icone-securite"><i class="bi bi-shield-lock-fill"></i></div>
+                <strong>Installer HTTPS (SSL)</strong>
+                <p class="texte-securite">Utiliser un certificat SSL pour sécuriser les connexions au site web et
+                    obtenir le protocole HTTPS.</p>
+            </div>
+            <div class="securite-item sec2">
+                <div class="icone-securite"><i class="bi bi-hdd-fill"></i></div>
+                <strong>Faire des sauvegardes régulières</strong>
+                <p class="texte-securite">Sauvegarder régulièrement les fichiers et les données du site pour pouvoir les
+                    restaurer en cas de problème.</p>
+            </div>
+            <div class="securite-item sec3">
+                <div class="icone-securite"><i class="bi bi-gear-fill"></i></div>
+                <strong>Mettre à jour le site et les plugins</strong>
+                <p class="texte-securite">Garder le site web et tous les éléments installés (CMS, frameworks, etc.) à
+                    jour pour corriger les failles de sécurité.</p>
+            </div>
+            <div class="securite-item sec4">
+                <div class="icone-securite"><i class="bi bi-shield-fill"></i></div>
+                <strong>Surveiller les performances et protéger le serveur</strong>
+                <p class="texte-securite">Surveiller les performances du site et mettre en place des mesures de sécurité
+                    pour protéger le serveur contre les attaques.</p>
+            </div>
+        </div>
+        <div class="w-200 h-100 "
+            style="height: 200px;background: #f4caa0; color: #242322; margin-top: 40px; padding: 12px; border-radius: 6px; font-size: 16px; font-weight: 600;">
+            En suivant ces bonnes pratiques, vous pourrez maintenir votre site web en bonne santé et le garder sécurisé
+            et performant sur le long terme.
+        </div>
+    </section>
+
+
+    <section class="final container-fluid">
+        <img class="w-50 h-50" style="height: 200px;" src="img2.jpg" alt="" />
+        <p>
+            Grâce à l’hébergement web, il est aujourd’hui facile et abordable de rendre son site internet accessible à
+            tous. Avec les bons outils et un hébergeur adapté à ses besoins, créer et maintenir son projet en ligne est
+            désormais à la portée de tous, même avec un budget limité.
+        </p>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
